@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Your Space · Luma{% endblock %}
+{% block content %}
+    <section class="dashboard" aria-labelledby="dashboard-title">
+        <div class="dashboard-toolbar">
+            <div>
+                <span class="eyebrow">YOUR SPACE</span>
+                <p class="dashboard-date">A good day to make it count.</p>
+            </div>
+            <a class="logout-link" href="{{ url_for('logout') }}">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8m4-3 4-4-4-4m4 4H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Log out
+            </a>
+        </div>
+
+        <div class="dashboard-hero">
+            <div class="hero-content">
+                <span class="hero-greeting"><span aria-hidden="true">✦</span> YOU’RE RIGHT ON TIME</span>
+                <h1 id="dashboard-title">Welcome, <span>{{ username }}</span>.</h1>
+                <p>Your space is ready. Take a breath, get comfortable, and make today yours.</p>
+                <div class="hero-status"><span class="status-indicator" aria-hidden="true"></span> Signed in and ready</div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-ring ring-one"></div>
+                <div class="art-ring ring-two"></div>
+                <div class="art-sun">✦</div>
+                <div class="art-star star-one">✧</div>
+                <div class="art-star star-two">✳</div>
+            </div>
+        </div>
+
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="eyebrow">A MOMENT FOR YOU</span>
+                <h2>Make yourself at home</h2>
+            </div>
+            <span class="section-sparkle" aria-hidden="true">✳</span>
+        </div>
+
+        <div class="dashboard-cards">
+            <article class="dashboard-card">
+                <span class="card-icon violet-icon" aria-hidden="true">✧</span>
+                <h3>Your account</h3>
+                <p>You’re signed in as <strong>{{ username }}</strong>. Your space is ready whenever you are.</p>
+            </article>
+            <article class="dashboard-card card-soft">
+                <span class="card-icon peach-icon" aria-hidden="true">✦</span>
+                <h3>A fresh start</h3>
+                <p>Small steps make good things happen. Take today at your own pace.</p>
+            </article>
+        </div>
+    </section>
+{% endblock %}

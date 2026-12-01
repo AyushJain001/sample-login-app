@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+users.db
+.claude/
+venv/
+.venv/

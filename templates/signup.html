@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Sign Up · Luma{% endblock %}
+{% block content %}
+    <section class="auth-layout" aria-labelledby="signup-title">
+        <div class="auth-story signup-story">
+            <div class="story-orbit orbit-large" aria-hidden="true"></div>
+            <div class="story-orbit orbit-small" aria-hidden="true"></div>
+            <span class="story-label"><span class="label-sparkle" aria-hidden="true">✳</span> MAKE YOURSELF AT HOME</span>
+            <div class="story-copy">
+                <h1>Your next<br>chapter starts <em>now.</em></h1>
+                <p>Make a little space for what matters. Create your account and get started in moments.</p>
+            </div>
+            <div class="story-bottom">
+                <div class="story-avatar-stack" aria-hidden="true">
+                    <span>✦</span><span>✳</span><span>✧</span>
+                </div>
+                <span>Simple to join, easy to return</span>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <div class="card-heading">
+                <span class="eyebrow">GET STARTED</span>
+                <h2 id="signup-title">Create your account</h2>
+                <p>Just a couple of details and you’re in.</p>
+            </div>
+
+            {% if error %}
+                <p class="message error" role="alert"><span aria-hidden="true">!</span> {{ error }}</p>
+            {% endif %}
+
+            <form method="post" class="auth-form">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" autocomplete="username" required autofocus>
+
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="password" name="password" placeholder="Create a password" autocomplete="new-password" required data-strength>
+                    <button type="button" class="toggle-password" aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+                <div class="strength" aria-live="polite">
+                    <div class="strength-bar"><span></span></div>
+                    <span class="strength-label">Use 8+ characters with a mix of letters, numbers &amp; symbols</span>
+                </div>
+
+                <button type="submit" class="primary-button">Create account <span aria-hidden="true">→</span></button>
+            </form>
+
+            <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Log in <span aria-hidden="true">↗</span></a></p>
+            <div class="form-note"><span class="note-icon" aria-hidden="true">✦</span> Your space is just getting started.</div>
+        </div>
+    </section>
+{% endblock %}

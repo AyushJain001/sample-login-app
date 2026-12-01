@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Log In · Luma{% endblock %}
+{% block content %}
+    <section class="auth-layout" aria-labelledby="login-title">
+        <div class="auth-story">
+            <div class="story-orbit orbit-large" aria-hidden="true"></div>
+            <div class="story-orbit orbit-small" aria-hidden="true"></div>
+            <span class="story-label"><span class="label-sparkle" aria-hidden="true">✳</span> YOUR DAY, IN FOCUS</span>
+            <div class="story-copy">
+                <h1>Good things<br>start <em>here.</em></h1>
+                <p>Sign in and pick up right where you left off. Your little corner of the internet is waiting.</p>
+            </div>
+            <div class="story-bottom">
+                <div class="story-avatar-stack" aria-hidden="true">
+                    <span>✦</span><span>✳</span><span>✧</span>
+                </div>
+                <span>A fresh start is one sign-in away</span>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <div class="card-heading">
+                <span class="eyebrow">WELCOME BACK</span>
+                <h2 id="login-title">Log in to Luma</h2>
+                <p>Enter your details to access your account.</p>
+            </div>
+
+            {% if signup_success %}
+                <p class="message success" role="status"><span aria-hidden="true">✓</span> Account created! You can log in now.</p>
+            {% endif %}
+            {% if error %}
+                <p class="message error" role="alert"><span aria-hidden="true">!</span> {{ error }}</p>
+            {% endif %}
+
+            <form method="post" class="auth-form">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Your username" autocomplete="username" required autofocus>
+
+                <div class="label-row">
+                    <label for="password">Password</label>
+                </div>
+                <div class="input-wrap">
+                    <input type="password" id="password" name="password" placeholder="Your password" autocomplete="current-password" required>
+                    <button type="button" class="toggle-password" aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+
+                <button type="submit" class="primary-button">Log in <span aria-hidden="true">→</span></button>
+            </form>
+
+            <p class="auth-switch">New around here? <a href="{{ url_for('signup') }}">Create an account <span aria-hidden="true">↗</span></a></p>
+            <div class="form-note"><span class="note-icon" aria-hidden="true">✦</span> It’s nice to have you back.</div>
+        </div>
+    </section>
+{% endblock %}

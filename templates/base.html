@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12131c" media="(prefers-color-scheme: dark)">
+    <title>{% block title %}Login App{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div class="app-frame">
+        <header class="site-header">
+            <a class="brand" href="{{ url_for('index') }}" aria-label="Luma home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M16 3.5 19.1 12.9 28.5 16l-9.4 3.1L16 28.5l-3.1-9.4L3.5 16l9.4-3.1L16 3.5Z" fill="currentColor"/>
+                        <circle cx="24.5" cy="7.5" r="2" fill="currentColor" opacity=".6"/>
+                    </svg>
+                </span>
+                <span class="brand-name">luma<span>.</span></span>
+            </a>
+            <p class="header-caption">A little more clarity, every day</p>
+        </header>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <span class="footer-dot" aria-hidden="true"></span>
+            Your space, right where you left it
+        </footer>
+    </div>
+
+    <script>
+        document.querySelectorAll(".toggle-password").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var input = btn.parentElement.querySelector("input");
+                var show = input.type === "password";
+                input.type = show ? "text" : "password";
+                btn.textContent = show ? "Hide" : "Show";
+                btn.setAttribute("aria-pressed", show);
+                btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+            });
+        });
+
+        document.querySelectorAll("[data-strength]").forEach(function (input) {
+            var box = input.closest("form").querySelector(".strength");
+            var label = box.querySelector(".strength-label");
+            var hint = label.textContent;
+            var levels = ["Too short", "Weak", "Okay", "Good", "Strong"];
+            input.addEventListener("input", function () {
+                var v = input.value, score = 0;
+                if (v.length >= 8) score++;
+                if (/[a-z]/.test(v) && /[A-Z]/.test(v)) score++;
+                if (/\d/.test(v)) score++;
+                if (/[^A-Za-z0-9]/.test(v)) score++;
+                if (v.length < 8) score = 0;
+                box.dataset.level = v ? score : "";
+                label.textContent = v ? levels[score] : hint;
+            });
+        });
+
+        document.querySelectorAll(".auth-form").forEach(function (form) {
+            form.addEventListener("submit", function () {
+                var btn = form.querySelector(".primary-button");
+                btn.classList.add("is-loading");
+                btn.setAttribute("aria-busy", "true");
+            });
+        });
+    </script>
+</body>
+</html>
